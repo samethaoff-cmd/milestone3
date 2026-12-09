@@ -1,0 +1,141 @@
+{
+  "info": {
+    "name": "Task Management API",
+    "_postman_id": "8d9c0a51-29c7-4f15-8b1a-3b1bdf13a721",
+    "description": "Requests for the Task Management System. Replace TASK_ID_HERE after creating a task.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Server status",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/"
+      }
+    },
+    {
+      "name": "Create task",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Complete Node.js Assignment\",\n  \"description\": \"Build a REST API using Express\",\n  \"priority\": \"High\",\n  \"status\": \"Pending\",\n  \"dueDate\": \"2026-12-10\"\n}"
+        },
+        "url": "{{baseUrl}}/api/tasks"
+      }
+    },
+    {
+      "name": "Get all tasks",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks"
+      }
+    },
+    {
+      "name": "Filter pending tasks",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks?status=Pending"
+      }
+    },
+    {
+      "name": "Filter high priority",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks?priority=High"
+      }
+    },
+    {
+      "name": "Search task title",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks?search=assignment"
+      }
+    },
+    {
+      "name": "Sort latest with pagination",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks?sort=latest&page=1&limit=5"
+      }
+    },
+    {
+      "name": "Task summary",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks/stats"
+      }
+    },
+    {
+      "name": "Overdue tasks",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks/overdue"
+      }
+    },
+    {
+      "name": "Get task by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks/TASK_ID_HERE"
+      }
+    },
+    {
+      "name": "Update task",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"In Progress\",\n  \"priority\": \"High\"\n}"
+        },
+        "url": "{{baseUrl}}/api/tasks/TASK_ID_HERE"
+      }
+    },
+    {
+      "name": "Delete task",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/tasks/TASK_ID_HERE"
+      }
+    },
+    {
+      "name": "Invalid task ID (400)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks/not-a-valid-id"
+      }
+    },
+    {
+      "name": "Missing task (404)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks/507f1f77bcf86cd799439011"
+      }
+    },
+    {
+      "name": "Invalid status filter (400)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks?status=Started"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    }
+  ]
+}
